@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import androidx.compose.ui.platform.testTag
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,7 +100,9 @@ fun TaskCard(
             // Status indicator
             Text(
                 text = if (isDone) "✔️" else "🔴",
-                fontSize = 32.sp
+                fontSize = 32.sp,
+
+                modifier = Modifier.testTag("statusIndicator")
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -111,7 +115,9 @@ fun TaskCard(
                     TextDecoration.LineThrough
                 else
                     TextDecoration.None,
-                color = if (isDone) Color.Gray else Color.Black
+                color = if (isDone) Color.Gray else Color.Black,
+
+                modifier = Modifier.testTag("taskTitle")
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -137,6 +143,7 @@ fun TaskCard(
 
             Button(
                 onClick = onButtonClick,
+                modifier = Modifier.testTag("toggleButton"),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (isDone) Color.Red else MaterialTheme.colorScheme.primary
                 )) {
@@ -148,7 +155,10 @@ fun TaskCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Click counter
-            Text("Clicked times: $clickCount")
+            Text(
+                "Clicked times: $clickCount",
+                modifier = Modifier.testTag("clickCounter")
+            )
         }
     }
 }
